@@ -1079,35 +1079,8 @@ else -> {
             }
         }
 
-        val manageCategoriesWrapper = FrameLayout(this).apply {
-    clipToOutline = true
-    background = roundedBackground(Color.TRANSPARENT, 12f)
-}
-
-val manageCategoriesBlur = BlurView(this).apply {
-    setupWith(wallpaperBlurTarget, 4f, false)
-        .setBlurRadius(3f)
-        .setOverlayColor(Color.TRANSPARENT)
-}
-
-manageCategoriesWrapper.addView(
-    manageCategoriesBlur,
-    FrameLayout.LayoutParams(
-        FrameLayout.LayoutParams.MATCH_PARENT,
-        FrameLayout.LayoutParams.MATCH_PARENT
-    )
-)
-
-manageCategoriesWrapper.addView(
+        addCard.addView(
     manageCategoriesButton,
-    FrameLayout.LayoutParams(
-        FrameLayout.LayoutParams.MATCH_PARENT,
-        FrameLayout.LayoutParams.WRAP_CONTENT
-    )
-)
-
-addCard.addView(
-    manageCategoriesWrapper,
     buttonParams()
 )
 
