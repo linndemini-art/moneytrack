@@ -1545,6 +1545,7 @@ private fun showTransactionMenu(root: FrameLayout) {
         formContainer.removeAllViews()
 
         val categorySelector = FrameLayout(this).apply {
+            (dialogSpinner.parent as? ViewGroup)?.removeView(dialogSpinner)
             addView(
                 dialogSpinner,
                 FrameLayout.LayoutParams(-1, -2)
