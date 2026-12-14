@@ -1111,40 +1111,6 @@ addCard.addView(
     buttonParams()
 )
 
-                val actionRow = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-        }
-
-        val addIncomeButton =
-    createLiquidGlassButton("Add Income")
-
-        addIncomeButton.setOnClickListener {
-            showAddIncomeDialog()
-        }
-
-        val addExpenseButton =
-    createLiquidGlassButton("Add Expense")
-
-        addExpenseButton.setOnClickListener {
-            showAddExpenseDialog()
-        }
-
-        actionRow.addView(
-    addExpenseButton,
-    LinearLayout.LayoutParams(0, -2, 1f).apply {
-        setMargins(0, 8, 5, 0)
-    }
-)
-
-actionRow.addView(
-    addIncomeButton,
-    LinearLayout.LayoutParams(0, -2, 1f).apply {
-        setMargins(5, 8, 0, 0)
-    }
-)
-
-        addCard.addView(actionRow)
-
         content.addView(addCard)
 
         
