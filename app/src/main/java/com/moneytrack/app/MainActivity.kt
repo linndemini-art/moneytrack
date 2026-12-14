@@ -879,13 +879,6 @@ overviewRow.addView(
             incomeDisplay
         )
 
-        
-
-                incomeCard.addView(
-            clearIncomeButton,
-            buttonParams()
-        )
-
         content.addView(incomeCard)
 
         val addCard = createMainCard()
