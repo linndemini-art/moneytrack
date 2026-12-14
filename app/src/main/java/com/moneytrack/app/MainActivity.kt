@@ -867,6 +867,19 @@ overviewRow.addView(
         )
 
         val incomeCard = createMainCard()
+        val density = resources.displayMetrics.density
+
+incomeCard.background = GradientDrawable().apply {
+    shape = GradientDrawable.RECTANGLE
+    cornerRadius = 12f * density
+    setColor(Color.argb(64, 150, 155, 165))
+    setStroke(
+        density.toInt().coerceAtLeast(1),
+        Color.argb(110, 220, 225, 235)
+    )
+}
+
+incomeCard.elevation = 8f * density
 
         incomeDisplay = TextView(this).apply {
             text = "€0.00"
