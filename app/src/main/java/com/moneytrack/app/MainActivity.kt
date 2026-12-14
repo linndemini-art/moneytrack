@@ -1388,7 +1388,47 @@ FrameLayout.LayoutParams.MATCH_PARENT
 
     private fun createTransactionButton(root: FrameLayout) {
 
-        private fun showTransactionMenu(root: FrameLayout) {
+        
+    val density = resources.displayMetrics.density
+
+    val button = TextView(this).apply {
+        text = "+"
+        textSize = 32f
+        gravity = Gravity.CENTER
+        setTextColor(Color.WHITE)
+        typeface = Typeface.DEFAULT_BOLD
+
+        background = GradientDrawable(
+            GradientDrawable.Orientation.LEFT_RIGHT,
+            intArrayOf(
+                appearanceTheme.startColor,
+                appearanceTheme.endColor
+            )
+        ).apply {
+            cornerRadius = 18f * density
+        }
+
+        elevation = 8f * density
+
+        setOnClickListener {
+            showTransactionMenu(root)
+        }
+    }
+
+    val size = (58 * density).toInt()
+
+    val params = FrameLayout.LayoutParams(
+        size,
+        size,
+        Gravity.BOTTOM or Gravity.END
+    ).apply {
+        setMargins(0, 0, (20 * density).toInt(), (24 * density).toInt())
+    }
+
+    root.addView(button, params)
+    }
+
+    private fun showTransactionMenu(root: FrameLayout) {
     if (isTransactionMenuOpen) return
 
     isTransactionMenuOpen = true
@@ -1482,44 +1522,6 @@ FrameLayout.LayoutParams.MATCH_PARENT
         FrameLayout.LayoutParams(-1, -1)
     )
         }
-    val density = resources.displayMetrics.density
-
-    val button = TextView(this).apply {
-        text = "+"
-        textSize = 32f
-        gravity = Gravity.CENTER
-        setTextColor(Color.WHITE)
-        typeface = Typeface.DEFAULT_BOLD
-
-        background = GradientDrawable(
-            GradientDrawable.Orientation.LEFT_RIGHT,
-            intArrayOf(
-                appearanceTheme.startColor,
-                appearanceTheme.endColor
-            )
-        ).apply {
-            cornerRadius = 18f * density
-        }
-
-        elevation = 8f * density
-
-        setOnClickListener {
-            showTransactionMenu(root)
-        }
-    }
-
-    val size = (58 * density).toInt()
-
-    val params = FrameLayout.LayoutParams(
-        size,
-        size,
-        Gravity.BOTTOM or Gravity.END
-    ).apply {
-        setMargins(0, 0, (20 * density).toInt(), (24 * density).toInt())
-    }
-
-    root.addView(button, params)
-    }
     private fun createMenuDrawer(
         root: FrameLayout
     ) {
