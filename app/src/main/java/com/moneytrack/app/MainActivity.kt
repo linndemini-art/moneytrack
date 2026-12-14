@@ -1082,9 +1082,13 @@ else -> {
                     .show()
                     .apply {
                         window?.setBackgroundDrawable(
-                            ColorDrawable(surfaceColor)
-                        )
-                        listView.setBackgroundColor(surfaceColor)
+    GradientDrawable().apply {
+        shape = GradientDrawable.RECTANGLE
+        cornerRadius = 18f * resources.displayMetrics.density
+        setColor(surfaceColor)
+    }
+)
+listView.setBackgroundColor(Color.TRANSPARENT)
                     val titleId = resources.getIdentifier(
         "alertTitle", "id", "android"
     )
