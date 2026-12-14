@@ -879,47 +879,7 @@ overviewRow.addView(
             incomeDisplay
         )
 
-        val clearIncomeButton =
-    createLiquidGlassButton("Clear Income")
-
         
-clearIncomeButton.setOnClickListener {
-    val dialog = AlertDialog.Builder(this)
-        .setMessage("Do you want to clear all income?")
-        .setNegativeButton("CANCEL", null)
-        .setPositiveButton("YES") { _, _ ->
-            income = 0.0
-            saveData()
-            updateTotals()
-
-            Toast.makeText(
-                this,
-                "Income cleared.",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
-        .create()
-
-    dialog.setOnShowListener {
-    dialog.window?.setBackgroundDrawable(
-        android.graphics.drawable.ColorDrawable(
-            Color.rgb(20, 22, 29)
-        )
-    )
-
-    dialog.findViewById<TextView>(android.R.id.message)
-        ?.setTextColor(Color.WHITE)
-
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
-            ?.setTextColor(Color.WHITE)
-
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-            ?.setTextColor(Color.RED)
-    }
-
-    dialog.show()
-}
-
 
                 incomeCard.addView(
             clearIncomeButton,
