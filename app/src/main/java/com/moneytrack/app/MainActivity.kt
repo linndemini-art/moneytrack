@@ -10,6 +10,7 @@ import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.LayerDrawable
 import android.graphics.Paint
 import android.graphics.RectF
+import android.graphics.Rect
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -1439,8 +1440,26 @@ private fun showTransactionMenu(root: FrameLayout) {
     val overlay = FrameLayout(this).apply {
         setBackgroundColor(Color.TRANSPARENT)
         setOnClickListener {
-            isTransactionMenuOpen = false
-            root.removeView(this)
+    val visibleFrame = Rect()
+    root.getWindowVisibleDisplayFrame(visibleFrame)
+
+    val screenHeight = root.rootView.height
+    val keyboardVisible =
+        screenHeight - visibleFrame.bottom > screenHeight * 0.15
+
+    if (keyboardVisible) {
+        val inputMethodManager =
+            getSystemService(Context.INPUT_METHOD_SERVICE) as
+                android.view.inputmethod.InputMethodManager
+
+        inputMethodManager.hideSoftInputFromWindow(
+            window.decorView.windowToken,
+            0
+        )
+    } else {
+        isTransactionMenuOpen = false
+        root.removeView(this)
+    }
         }
     }
 
