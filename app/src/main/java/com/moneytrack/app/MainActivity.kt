@@ -1680,7 +1680,7 @@ private fun showTransactionMenu(root: FrameLayout) {
                 0,
                 0,
                 (20 * density).toInt(),
-                (180 * density).toInt()
+                (250 * density).toInt()
             )
         }
     )
