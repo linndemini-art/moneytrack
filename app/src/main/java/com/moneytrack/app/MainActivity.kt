@@ -1505,7 +1505,9 @@ private fun showTransactionMenu(root: FrameLayout) {
     val dialogSpinner = Spinner(this).apply {
         background = roundedBackground(surfaceColor, 12f)
         setPadding(8, 0, 8, 0)
-        setPopupBackgroundDrawable(ColorDrawable(surfaceColor))
+        setPopupBackgroundDrawable(
+    roundedBackground(surfaceColor, 14f * density)
+)
         adapter = categoryAdapter
 
         if (categories.isNotEmpty()) {
