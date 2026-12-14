@@ -1428,7 +1428,8 @@ FrameLayout.LayoutParams.MATCH_PARENT
     root.addView(button, params)
     }
 
-    private fun showTransactionMenu(root: FrameLayout) {
+    
+private fun showTransactionMenu(root: FrameLayout) {
     if (isTransactionMenuOpen) return
 
     isTransactionMenuOpen = true
@@ -1446,65 +1447,210 @@ FrameLayout.LayoutParams.MATCH_PARENT
     val panel = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(
-            (12 * density).toInt(),
-            (12 * density).toInt(),
-            (12 * density).toInt(),
-            (12 * density).toInt()
+            (16 * density).toInt(),
+            (16 * density).toInt(),
+            (16 * density).toInt(),
+            (16 * density).toInt()
         )
         background = GradientDrawable().apply {
             setColor(Color.rgb(28, 30, 38))
             cornerRadius = 18f * density
         }
         elevation = 12f * density
+        setOnClickListener { }
     }
 
-    val buttons = LinearLayout(this).apply {
+    val tabs = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
     }
 
-    fun createOption(label: String, selected: Boolean, action: () -> Unit) =
-        TextView(this).apply {
+    val formContainer = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+    }
+
+    val saveButton = TextView(this).apply {
+        textSize = 15f
+        gravity = Gravity.CENTER
+        setTextColor(Color.WHITE)
+        typeface = Typeface.DEFAULT_BOLD
+        setPadding(12, (14 * density).toInt(), 12, (14 * density).toInt())
+        background = GradientDrawable().apply {
+            setColor(Color.rgb(65, 68, 78))
+            cornerRadius = 12f * density
+        }
+    }
+
+    val expenseTab = TextView(this)
+    val incomeTab = TextView(this)
+
+    val dialogSpinner = Spinner(this).apply {
+        background = roundedBackground(surfaceColor, 12f)
+        setPadding(8, 0, 8, 0)
+        setPopupBackgroundDrawable(ColorDrawable(surfaceColor))
+        adapter = categoryAdapter
+
+        if (categories.isNotEmpty()) {
+            setSelection(
+                categorySpinner.selectedItemPosition.coerceIn(
+                    0, categories.lastIndex
+                )
+            )
+        }
+    }
+
+    val descriptionField = createInput(
+        "Description (optional)",
+        InputType.TYPE_CLASS_TEXT
+    )
+
+    val expenseAmountField = createInput(
+        "Amount",
+        InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
+    )
+
+    val incomeSourceField = createInput(
+        "Income source",
+        InputType.TYPE_CLASS_TEXT
+    )
+
+    val incomeAmountField = createInput(
+        "Enter income amount",
+        InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
+    )
+
+    fun updateTabStyle(selected: Boolean, tab: TextView) {
+        tab.background = GradientDrawable().apply {
+            setColor(
+                if (selected) Color.rgb(65, 68, 78)
+                else Color.TRANSPARENT
+            )
+            cornerRadius = 12f * density
+        }
+    }
+
+    fun createTab(label: String): TextView {
+        return TextView(this).apply {
             text = label
             textSize = 14f
             gravity = Gravity.CENTER
             setTextColor(Color.WHITE)
-            setPadding(
-                (12 * density).toInt(),
-                (12 * density).toInt(),
-                (12 * density).toInt(),
-                (12 * density).toInt()
+            setPadding(8, (12 * density).toInt(), 8, (12 * density).toInt())
+        }
+    }
+
+    fun showExpenseForm() {
+        updateTabStyle(true, expenseTab)
+        updateTabStyle(false, incomeTab)
+
+        formContainer.removeAllViews()
+
+        val categorySelector = FrameLayout(this).apply {
+            addView(
+                dialogSpinner,
+                FrameLayout.LayoutParams(-1, -2)
             )
-            background = GradientDrawable().apply {
-                setColor(if (selected) Color.rgb(65, 68, 78) else Color.TRANSPARENT)
-                cornerRadius = 12f * density
-            }
-            setOnClickListener { action() }
+
+            addView(
+                TextView(this@MainActivity).apply {
+                    text = "☰"
+                    textSize = 20f
+                    setTextColor(white)
+                    gravity = Gravity.CENTER
+                    isClickable = false
+                    setPadding(0, 0, (12 * density).toInt(), 0)
+                },
+                FrameLayout.LayoutParams(
+                    (40 * density).toInt(),
+                    -1,
+                    Gravity.END or Gravity.CENTER_VERTICAL
+                )
+            )
         }
 
-    buttons.addView(
-        createOption("Add Expense", true) {
-            isTransactionMenuOpen = false
-            root.removeView(overlay)
-            showAddExpenseDialog()
-        },
+        formContainer.addView(categorySelector, spinnerParams())
+        formContainer.addView(descriptionField, inputParams())
+        formContainer.addView(expenseAmountField, inputParams())
+
+        saveButton.text = "Save Expense"
+        saveButton.setOnClickListener {
+            if (addExpense(
+                    descriptionField,
+                    expenseAmountField,
+                    dialogSpinner
+                )
+            ) {
+                isTransactionMenuOpen = false
+                root.removeView(overlay)
+            }
+        }
+    }
+
+    fun showIncomeForm() {
+        updateTabStyle(false, expenseTab)
+        updateTabStyle(true, incomeTab)
+
+        formContainer.removeAllViews()
+
+        formContainer.addView(incomeSourceField, inputParams())
+        formContainer.addView(incomeAmountField, inputParams())
+
+        saveButton.text = "Save Income"
+        saveButton.setOnClickListener {
+            if (saveIncome(incomeSourceField, incomeAmountField)) {
+                isTransactionMenuOpen = false
+                root.removeView(overlay)
+            }
+        }
+    }
+
+    expenseTab.apply {
+        text = "Add Expense"
+        textSize = 14f
+        gravity = Gravity.CENTER
+        setTextColor(Color.WHITE)
+        setPadding(8, (12 * density).toInt(), 8, (12 * density).toInt())
+        setOnClickListener { showExpenseForm() }
+    }
+
+    incomeTab.apply {
+        text = "Add Income"
+        textSize = 14f
+        gravity = Gravity.CENTER
+        setTextColor(Color.WHITE)
+        setPadding(8, (12 * density).toInt(), 8, (12 * density).toInt())
+        setOnClickListener { showIncomeForm() }
+    }
+
+    tabs.addView(
+        expenseTab,
         LinearLayout.LayoutParams(0, -2, 1f)
     )
 
-    buttons.addView(
-        createOption("Add Income", false) {
-            isTransactionMenuOpen = false
-            root.removeView(overlay)
-            showAddIncomeDialog()
-        },
+    tabs.addView(
+        incomeTab,
         LinearLayout.LayoutParams(0, -2, 1f)
     )
 
-    panel.addView(buttons)
+    panel.addView(tabs)
+
+    val formParams = LinearLayout.LayoutParams(-1, -2).apply {
+        topMargin = (14 * density).toInt()
+    }
+
+    panel.addView(formContainer, formParams)
+
+    val saveParams = LinearLayout.LayoutParams(-1, -2).apply {
+        topMargin = (14 * density).toInt()
+    }
+
+    panel.addView(saveButton, saveParams)
+
+    showExpenseForm()
 
     overlay.addView(
         panel,
         FrameLayout.LayoutParams(
-            (280 * density).toInt(),
+            (320 * density).toInt(),
             -2,
             Gravity.BOTTOM or Gravity.END
         ).apply {
@@ -1521,7 +1667,8 @@ FrameLayout.LayoutParams.MATCH_PARENT
         overlay,
         FrameLayout.LayoutParams(-1, -1)
     )
-        }
+}
+
     private fun createMenuDrawer(
         root: FrameLayout
     ) {
