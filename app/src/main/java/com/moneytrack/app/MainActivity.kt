@@ -882,6 +882,7 @@ overviewRow.addView(
         content.addView(incomeCard)
 
         val addCard = createMainCard()
+        addCard.setBackgroundColor(Color.TRANSPARENT)
 
         categorySpinner = Spinner(this).apply {
             background = roundedBackground(
