@@ -1416,7 +1416,7 @@ FrameLayout.LayoutParams.MATCH_PARENT
         }
     }
 
-    val size = (58 * density).toInt()
+    val size = (67 * density).toInt()
 
     val params = FrameLayout.LayoutParams(
         size,
@@ -1680,7 +1680,7 @@ private fun showTransactionMenu(root: FrameLayout) {
                 0,
                 0,
                 (20 * density).toInt(),
-                (94 * density).toInt()
+                (180 * density).toInt()
             )
         }
     )
