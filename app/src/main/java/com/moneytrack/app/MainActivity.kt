@@ -1821,10 +1821,12 @@ private fun showTransactionMenu(root: FrameLayout) {
             drawerParams
         )
 
-        menuDrawer.post {
-            menuDrawer.translationX =
-                -menuDrawer.width.toFloat()
-        }
+        menuDrawer.visibility = View.INVISIBLE
+menuDrawer.post {
+    menuDrawer.translationX =
+        -menuDrawer.width.toFloat()
+    menuDrawer.visibility = View.VISIBLE
+}
     }
 
     private fun openMenu() {
