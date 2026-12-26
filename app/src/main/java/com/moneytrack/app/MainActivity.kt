@@ -1226,7 +1226,7 @@ listView.setBackgroundColor(Color.TRANSPARENT)
         )
 
         val backupHint = TextView(this).apply {
-            text = "Export your data before changing the app version or reinstalling it."
+            text = "Your data stays safe when you update. Before uninstalling, export a backup."
             textSize = 12f
             setTextColor(muted)
             setPadding(2, 10, 2, 0)
