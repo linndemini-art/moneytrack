@@ -592,8 +592,8 @@ content.addView(
         monthNavigation.addView(
             previousButton,
             LinearLayout.LayoutParams(
-    (48 * resources.displayMetrics.density).toInt(),
-    (48 * resources.displayMetrics.density).toInt()
+    (40 * resources.displayMetrics.density).toInt(),
+    (40 * resources.displayMetrics.density).toInt()
 )
         )
 
@@ -627,8 +627,8 @@ content.addView(
         monthNavigation.addView(
             nextButton,
             LinearLayout.LayoutParams(
-    (48 * resources.displayMetrics.density).toInt(),
-    (48 * resources.displayMetrics.density).toInt()
+    (40 * resources.displayMetrics.density).toInt(),
+    (40 * resources.displayMetrics.density).toInt()
 )
         )
 
@@ -3465,7 +3465,8 @@ private fun createSmallCard(): LinearLayout = LinearLayout(this).apply {
         setTextColor(blueBright)
         gravity = Gravity.CENTER
         typeface = Typeface.DEFAULT
-        setPadding(4, 0, 4, 2)
+        setPadding(0, 0, 0, 0)
+        includeFontPadding = false
         background = roundedBackground(Color.rgb(24, 35, 54), 12f)
     }
 
