@@ -592,8 +592,8 @@ content.addView(
         monthNavigation.addView(
             previousButton,
             LinearLayout.LayoutParams(
-    (40 * resources.displayMetrics.density).toInt(),
-    (40 * resources.displayMetrics.density).toInt()
+    (36 * resources.displayMetrics.density).toInt(),
+    (36 * resources.displayMetrics.density).toInt()
 )
         )
 
@@ -627,8 +627,8 @@ content.addView(
         monthNavigation.addView(
             nextButton,
             LinearLayout.LayoutParams(
-    (40 * resources.displayMetrics.density).toInt(),
-    (40 * resources.displayMetrics.density).toInt()
+    (36 * resources.displayMetrics.density).toInt(),
+    (36 * resources.displayMetrics.density).toInt()
 )
         )
 
