@@ -591,7 +591,10 @@ content.addView(
 
         monthNavigation.addView(
             previousButton,
-            LinearLayout.LayoutParams(48, 48)
+            LinearLayout.LayoutParams(
+    (48 * resources.displayMetrics.density).toInt(),
+    (48 * resources.displayMetrics.density).toInt()
+)
         )
 
         monthText = TextView(this).apply {
@@ -623,7 +626,10 @@ content.addView(
 
         monthNavigation.addView(
             nextButton,
-            LinearLayout.LayoutParams(48, 48)
+            LinearLayout.LayoutParams(
+    (48 * resources.displayMetrics.density).toInt(),
+    (48 * resources.displayMetrics.density).toInt()
+)
         )
 
         monthCard.addView(monthNavigation)
