@@ -119,7 +119,7 @@ class MainActivity : Activity() {
         "Housing",
         "Utilities",
         "Food",
-        "Grocery / household",
+        "Grocery / Household",
         "Fuel / Transport",
         "Car",
         "Phone / Internet",
@@ -2372,7 +2372,7 @@ dialog.findViewById<TextView>(titleId)?.setTextColor(white)
         }
     }
 
-    categories.removeAll { it == "Grocery / Household" }
+    categories.removeAll { it.equals("Grocery / Household", ignoreCase = true) }
 
     val foodIndex = categories.indexOf("Food")
     if (foodIndex >= 0) {
