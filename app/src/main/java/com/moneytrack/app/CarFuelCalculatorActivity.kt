@@ -46,6 +46,7 @@ class CarFuelCalculatorActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        GlassEffect.watch(window.decorView)
 
         val screenRoot = FrameLayout(this)
 
