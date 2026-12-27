@@ -1020,6 +1020,7 @@ else -> {
     if (index >= 0) {
         categories[index] = newName
         renameSavedExpenseCategories(oldName, newName)
+        renameBudget(prefs, oldName, newName)
         saveCategories()
 
         categoryAdapter.notifyDataSetChanged()
