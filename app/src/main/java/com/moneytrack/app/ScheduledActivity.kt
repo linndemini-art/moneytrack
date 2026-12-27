@@ -1090,8 +1090,7 @@ val progressValue = calculateProgress(
             if (difference <= 0L) {
                 0L
             } else {
-                difference /
-                    (24L * 60L * 60L * 1000L)
+                Math.round(difference / 86400000.0)
             }
 
         } catch (e: Exception) {
