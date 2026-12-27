@@ -756,9 +756,10 @@ current.add(
         loadItems()
     }
 
-        private fun loadItems() {
         private fun cleanName(name: String): String =
     name.replace("|", "/").replace(";", ",")
+
+private fun loadItems() {
     listContainer.removeAllViews()
 
     val items = getStoredItems()
