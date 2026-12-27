@@ -156,6 +156,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        GlassEffect.watch(window.decorView)
 
         window.statusBarColor = backgroundColor
         window.navigationBarColor = backgroundColor
@@ -743,8 +744,6 @@ val monthCardWrapper = FrameLayout(this).apply {
             monthCardWrapper,
             monthCardParams
         )
-        applyMonthGlass(monthCard, monthCardWrapper, monthBlurView,
-    searchButton, previousButton, nextButton)
 
         content.addView(
     overviewTitle,
@@ -3615,57 +3614,7 @@ private fun createSmallCard(): LinearLayout = LinearLayout(this).apply {
     }
 
     private fun applyMonthGlass(
-    card: View, wrapper: FrameLayout, blur: BlurView,
-    search: TextView, previous: TextView, next: TextView
-) {
-    val d = resources.displayMetrics.density
-    val corner = 30f * d
-
-    fun shape(color: Int, radius: Float) = GradientDrawable().apply {
-        cornerRadius = radius
-        setColor(color)
-    }
-
-    card.background = shape(Color.argb(30, 210, 220, 240), corner)
-    card.elevation = 0f
-    wrapper.background = shape(Color.TRANSPARENT, corner)
-    wrapper.elevation = 0f
-    blur.setBlurRadius(20f)
-    blur.setOverlayColor(Color.argb(60, 20, 22, 30))
-
-    wrapper.foreground = object : android.graphics.drawable.Drawable() {
-        private val paint = android.graphics.Paint(1).apply {
-            style = android.graphics.Paint.Style.STROKE
-            strokeWidth = 1.2f * d
-        }
-
-        override fun draw(canvas: android.graphics.Canvas) {
-            val box = android.graphics.RectF(bounds)
-            paint.shader = android.graphics.LinearGradient(
-                box.left, box.top, box.right, box.bottom,
-                intArrayOf(0xCCFFFFFF.toInt(), 0x22FFFFFF, 0x22FFFFFF, 0x99FFFFFF.toInt()),
-                floatArrayOf(0f, 0.3f, 0.7f, 1f),
-                android.graphics.Shader.TileMode.CLAMP
-            )
-            box.inset(paint.strokeWidth / 2, paint.strokeWidth / 2)
-            canvas.drawRoundRect(box, corner, corner, paint)
-        }
-
-        override fun setAlpha(alpha: Int) {}
-        override fun setColorFilter(filter: android.graphics.ColorFilter?) {}
-        @Deprecated("Deprecated in Java")
-        override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
-    }
-
-    search.background = shape(Color.argb(230, 232, 234, 238), corner)
-    search.setTextColor(Color.rgb(25, 28, 36))
-
-    for (arrow in listOf(previous, next)) {
-        arrow.background = shape(Color.argb(45, 255, 255, 255), corner)
-        arrow.setTextColor(Color.WHITE)
-    }
-}
-
+    
     private fun importBackup() {
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
