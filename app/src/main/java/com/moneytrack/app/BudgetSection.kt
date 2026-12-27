@@ -35,6 +35,22 @@ fun budgetCard(activity: Activity, prefs: SharedPreferences, year: Int, month: I
         }
     }
 
+    val dialogTheme = android.R.style.Theme_Material_Dialog_Alert
+
+    fun showRounded(dialog: AlertDialog) {
+        dialog.show()
+        val shape = GradientDrawable().apply {
+            cornerRadius = 20f * density
+            setColor(Color.rgb(28, 31, 40))
+        }
+        dialog.window?.setBackgroundDrawable(
+            android.graphics.drawable.InsetDrawable(shape, dp(16))
+        )
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(Color.WHITE)
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setTextColor(Color.WHITE)
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setTextColor(Color.WHITE)
+    }
+
     fun label(value: String, size: Float, color: Int = Color.WHITE) =
         TextView(activity).apply {
             text = value
@@ -76,11 +92,13 @@ fun budgetCard(activity: Activity, prefs: SharedPreferences, year: Int, month: I
             val current = budgets().optDouble(category, 0.0)
             val input = EditText(activity).apply {
                 hint = "Monthly limit in €"
+                setTextColor(Color.WHITE)
+                setHintTextColor(Color.rgb(168, 174, 187))
                 inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
                 keyListener = android.text.method.DigitsKeyListener.getInstance("0123456789.,")
                 if (current > 0) setText(current.toString())
             }
-            val dialog = AlertDialog.Builder(activity)
+            val dialog = AlertDialog.Builder(activity, dialogTheme)
                 .setTitle(category)
                 .setView(input)
                 .setNegativeButton("Cancel", null)
@@ -93,7 +111,7 @@ fun budgetCard(activity: Activity, prefs: SharedPreferences, year: Int, month: I
                     save(budgets().apply { remove(category) })
                 }
             }
-            dialog.show()
+            showRounded(dialog.create())
         }
 
         card.removeAllViews()
@@ -142,14 +160,27 @@ fun budgetCard(activity: Activity, prefs: SharedPreferences, year: Int, month: I
             setPadding(0, dp(16), 0, dp(4))
             setOnClickListener {
                 val free = categories().filter { !budgets().has(it) }.toTypedArray()
-                AlertDialog.Builder(activity)
+                AlertDialog.Builder(activity, dialogTheme)
                     .setTitle("Choose a category")
                     .setItems(free) { _, index -> editLimit(free[index]) }
-                    .show()
+                    .create()
+                    .let { showRounded(it) }
             }
         })
     }
 
     draw()
     return card
+}
+
+fun renameBudget(prefs: SharedPreferences, oldName: String, newName: String) {
+    try {
+        val budgets = JSONObject(prefs.getString(BUDGETS_KEY, "{}") ?: "{}")
+        if (!budgets.has(oldName)) return
+        val limit = budgets.getDouble(oldName)
+        budgets.remove(oldName)
+        budgets.put(newName, limit)
+        prefs.edit().putString(BUDGETS_KEY, budgets.toString()).apply()
+    } catch (_: Exception) {
+    }
 }
