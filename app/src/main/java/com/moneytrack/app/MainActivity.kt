@@ -490,7 +490,6 @@ content.addView(
         gravity = Gravity.CENTER_HORIZONTAL
     }
 )
-GlassEffect.edge(bankCard, false)
 
         
         val monthCard = object : LinearLayout(this) {
