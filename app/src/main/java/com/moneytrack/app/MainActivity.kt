@@ -75,6 +75,7 @@ class MainActivity : Activity() {
     private var isSearchOpen = false
 
     private var isTransactionMenuOpen = false
+    private var chosenDate: Calendar? = null
     private var closeTransactionMenuAction: (() -> Unit)? = null
 
     private var income = 0.0
@@ -1321,6 +1322,7 @@ private fun showTransactionMenu(root: FrameLayout) {
     if (isTransactionMenuOpen) return
 
     isTransactionMenuOpen = true
+    chosenDate = null
 
     val density = resources.displayMetrics.density
 
@@ -1479,6 +1481,7 @@ private fun showTransactionMenu(root: FrameLayout) {
         formContainer.addView(categorySelector, spinnerParams())
         formContainer.addView(descriptionField, inputParams())
         formContainer.addView(expenseAmountField, inputParams())
+        formContainer.addView(createDateButton(), inputParams())
 
         saveButton.text = "Save Expense"
         saveButton.setOnClickListener {
@@ -1502,6 +1505,7 @@ private fun showTransactionMenu(root: FrameLayout) {
 
         formContainer.addView(incomeSourceField, inputParams())
         formContainer.addView(incomeAmountField, inputParams())
+        formContainer.addView(createDateButton(), inputParams())
 
         saveButton.text = "Save Income"
         saveButton.setOnClickListener {
@@ -2166,6 +2170,53 @@ dialog.findViewById<TextView>(titleId)?.setTextColor(white)
         dialog.show()
     }
 
+    private fun createDateButton(): TextView = TextView(this).apply {
+    val format = SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH)
+    fun showLabel() {
+        text = "📅 " + (chosenDate?.let { format.format(it.time) } ?: "Today")
+    }
+    showLabel()
+    textSize = 15f
+    setTextColor(white)
+    setPadding(14, 20, 14, 20)
+    background = roundedBackground(surfaceColor, 12f)
+    setOnClickListener {
+        val start = chosenDate ?: Calendar.getInstance()
+        val picker = android.app.DatePickerDialog(
+            this@MainActivity,
+            { _, year, month, day ->
+                chosenDate = Calendar.getInstance().apply { set(year, month, day) }
+                showLabel()
+            },
+            start.get(Calendar.YEAR),
+            start.get(Calendar.MONTH),
+            start.get(Calendar.DAY_OF_MONTH)
+        )
+        picker.datePicker.maxDate = System.currentTimeMillis()
+        picker.show()
+    }
+}
+
+private fun useChosenDate(): java.util.Date {
+    val now = Calendar.getInstance()
+    val date = chosenDate ?: return now.time
+
+    val year = date.get(Calendar.YEAR)
+    val month = date.get(Calendar.MONTH)
+    if (year != selectedYear || month != selectedMonth) {
+        selectedYear = year
+        selectedMonth = month
+        loadData()
+        updateMonthDisplay()
+        updateTotals()
+        refreshExpenses()
+    }
+
+    date.set(Calendar.HOUR_OF_DAY, now.get(Calendar.HOUR_OF_DAY))
+    date.set(Calendar.MINUTE, now.get(Calendar.MINUTE))
+    return date.time
+}
+
     
     private fun saveIncome(sourceInput: EditText, input: EditText): Boolean {
         val source = sourceInput.text.toString().trim()
@@ -2179,7 +2230,7 @@ dialog.findViewById<TextView>(titleId)?.setTextColor(white)
             return false
         }
 
-        val now = Calendar.getInstance().time
+        val now = useChosenDate().
         val dateFormat = SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH)
         val timeFormat = SimpleDateFormat("HH:mm", Locale.ENGLISH)
 
@@ -2218,6 +2269,7 @@ dialog.findViewById<TextView>(titleId)?.setTextColor(white)
             ).show()
             return false
         }
+        val now = useChosenDate()
 
         val totalExpenses = expenses.sumOf { it.amount }
         val availableBalance = previousMonthsBalance() + income - totalExpenses
@@ -2229,8 +2281,6 @@ dialog.findViewById<TextView>(titleId)?.setTextColor(white)
             ).show()
             return false
         }
-
-        val now = Calendar.getInstance().time
         
         val dateFormat = SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH)
         val timeFormat = SimpleDateFormat("HH:mm", Locale.ENGLISH)
