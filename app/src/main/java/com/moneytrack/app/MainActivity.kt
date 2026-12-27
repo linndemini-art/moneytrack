@@ -490,6 +490,7 @@ content.addView(
         gravity = Gravity.CENTER_HORIZONTAL
     }
 )
+GlassEffect.edge(bankCard, false)
 
         
         val monthCard = object : LinearLayout(this) {
@@ -888,6 +889,7 @@ overviewRow.addView(
         )
 
         content.addView(incomeCard)
+        GlassEffect.edge(incomeCard, true)
 
         val addCard = createMainCard()
         addCard.setBackgroundColor(Color.TRANSPARENT)
@@ -1083,6 +1085,7 @@ listView.setBackgroundColor(Color.TRANSPARENT)
 )
 
         content.addView(addCard)
+        GlassEffect.edge(manageCategoriesButton, true)
 
         
         val historyButtonRow = LinearLayout(this).apply {
