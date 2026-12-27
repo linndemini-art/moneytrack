@@ -243,31 +243,59 @@ breakdownCard.background =
 breakdownCard.elevation = 8f * density
         
 
-        val categoryTotals = loadCategoryTotals()
+        val shown = Calendar.getInstance().apply { set(selectedYear, selectedMonth, 1) }
+val donutView = DonutChartView(this)
+val legendBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
 
-        val donutView = DonutChartView(this)
+fun arrow(symbol: String) = TextView(this).apply {
+    text = symbol
+    textSize = 28f
+    setTextColor(white)
+    gravity = Gravity.CENTER
+    includeFontPadding = false
+}
 
-        donutView.setData(categoryTotals)
+val previousMonth = arrow("‹")
+val nextMonth = arrow("›")
+val monthText = arrow("").apply { textSize = 18f }
 
-        breakdownCard.addView(
-            donutView,
-            LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                dp(245)
-            )
-        )
+fun updateMonth() {
+    val year = shown.get(Calendar.YEAR)
+    val month = shown.get(Calendar.MONTH)
+    val totals = LinkedHashMap<String, Double>()
+    for (expense in loadExpenses(year, month)) {
+        totals[expense.category] = (totals[expense.category] ?: 0.0) + expense.amount
+    }
+    monthText.text = SimpleDateFormat("MMMM yyyy", Locale.ENGLISH).format(shown.time)
+    donutView.setData(totals)
+    legendBox.removeAllViews()
+    legendBox.addView(createCategoryLegend(totals))
+    nextMonth.alpha =
+        if (year == selectedYear && month == selectedMonth) 0.3f else 1f
+}
 
-        val legend = createCategoryLegend(
-            categoryTotals
-        )
+previousMonth.setOnClickListener {
+    shown.add(Calendar.MONTH, -1)
+    updateMonth()
+}
+nextMonth.setOnClickListener {
+    if (shown.get(Calendar.YEAR) != selectedYear ||
+        shown.get(Calendar.MONTH) != selectedMonth
+    ) {
+        shown.add(Calendar.MONTH, 1)
+        updateMonth()
+    }
+}
 
-        breakdownCard.addView(
-            legend,
-            LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-        )
+val monthSelector = LinearLayout(this)
+monthSelector.addView(previousMonth, LinearLayout.LayoutParams(dp(48), dp(48)))
+monthSelector.addView(monthText, LinearLayout.LayoutParams(0, dp(48), 1f))
+monthSelector.addView(nextMonth, LinearLayout.LayoutParams(dp(48), dp(48)))
+
+breakdownCard.addView(monthSelector, LinearLayout.LayoutParams(-1, -2))
+breakdownCard.addView(donutView, LinearLayout.LayoutParams(-1, dp(245)))
+breakdownCard.addView(legendBox, LinearLayout.LayoutParams(-1, -2))
+updateMonth()
 
         val breakdownCardWrapper = FrameLayout(this).apply {
     clipToOutline = true
