@@ -727,7 +727,7 @@ savingsTab.background =
     )
 
 current.add(
-    "$name|$date|$createdDate"
+    "${cleanName(name)}|$date|$createdDate"
 )
 
         saveItems(current)
@@ -750,13 +750,15 @@ current.add(
         val existingParts = items[index].split("|")
         val createdDate = existingParts.getOrNull(2)
             ?: dateFormat.format(Calendar.getInstance().time)
-        items[index] = "$name|$date|$createdDate"
+        items[index] = "${cleanName(name)}|$date|$createdDate"
 
         saveItems(items)
         loadItems()
     }
 
         private fun loadItems() {
+        private fun cleanName(name: String): String =
+    name.replace("|", "/").replace(";", ",")
     listContainer.removeAllViews()
 
     val items = getStoredItems()
