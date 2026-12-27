@@ -2171,9 +2171,12 @@ dialog.findViewById<TextView>(titleId)?.setTextColor(white)
     }
 
     private fun createDateButton(): TextView = TextView(this).apply {
-    val format = SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH)
+    val dateFormat = SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH)
+    val timeFormat = SimpleDateFormat("HH:mm", Locale.ENGLISH)
     fun showLabel() {
-        text = "📅 " + (chosenDate?.let { format.format(it.time) } ?: "Today")
+        val value = chosenDate ?: Calendar.getInstance()
+        val day = if (chosenDate == null) "Today" else dateFormat.format(value.time)
+        text = "📅 $day • ${timeFormat.format(value.time)}"
     }
     showLabel()
     textSize = 15f
@@ -2181,21 +2184,33 @@ dialog.findViewById<TextView>(titleId)?.setTextColor(white)
     setPadding(14, 20, 14, 20)
     background = roundedBackground(surfaceColor, 12f)
     setOnClickListener {
-        val start = chosenDate ?: Calendar.getInstance()
+        val value = (chosenDate ?: Calendar.getInstance()).clone() as Calendar
         val picker = android.app.DatePickerDialog(
             this@MainActivity,
             { _, year, month, day ->
-                chosenDate = Calendar.getInstance().apply { set(year, month, day) }
+                value.set(year, month, day)
+                chosenDate = value
                 showLabel()
+                android.app.TimePickerDialog(
+                    this@MainActivity,
+                    { _, hour, minute ->
+                        value.set(Calendar.HOUR_OF_DAY, hour)
+                        value.set(Calendar.MINUTE, minute)
+                        showLabel()
+                    },
+                    value.get(Calendar.HOUR_OF_DAY),
+                    value.get(Calendar.MINUTE),
+                    true
+                ).show()
             },
-            start.get(Calendar.YEAR),
-            start.get(Calendar.MONTH),
-            start.get(Calendar.DAY_OF_MONTH)
+            value.get(Calendar.YEAR),
+            value.get(Calendar.MONTH),
+            value.get(Calendar.DAY_OF_MONTH)
         )
         picker.datePicker.maxDate = System.currentTimeMillis()
         picker.show()
     }
-}
+    }
 
 private fun useChosenDate(): java.util.Date {
     val now = Calendar.getInstance()
@@ -2212,8 +2227,6 @@ private fun useChosenDate(): java.util.Date {
         refreshExpenses()
     }
 
-    date.set(Calendar.HOUR_OF_DAY, now.get(Calendar.HOUR_OF_DAY))
-    date.set(Calendar.MINUTE, now.get(Calendar.MINUTE))
     return date.time
 }
 
