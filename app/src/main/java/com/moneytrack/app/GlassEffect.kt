@@ -22,6 +22,20 @@ object GlassEffect {
         root.viewTreeObserver.addOnGlobalLayoutListener { style(root) }
     }
 
+    fun edge(view: View, fill: Boolean) {
+    val d = view.resources.displayMetrics.density
+    val corner = (view.background as? GradientDrawable)
+        ?.cornerRadius?.takeIf { it > 0f } ?: (18f * d)
+    if (fill) {
+        view.background = GradientDrawable().apply {
+            cornerRadius = corner
+            setColor(Color.argb(40, 210, 220, 240))
+        }
+    }
+    view.elevation = 0f
+    view.foreground = GlassEdge(corner, 1.2f * d)
+    }
+
     private fun style(view: View) {
         if (view !is ViewGroup) return
         val blur = view.getChildAt(0)
