@@ -3536,7 +3536,6 @@ private fun createSmallCard(): LinearLayout = LinearLayout(this).apply {
         typeface = Typeface.DEFAULT
         setPadding(0, 0, 0, 0)
         includeFontPadding = false
-        background = roundedBackground(Color.rgb(24, 35, 54), 12f)
     }
 
     private fun roundedBackground(color: Int, radius: Float): GradientDrawable = GradientDrawable().apply {
