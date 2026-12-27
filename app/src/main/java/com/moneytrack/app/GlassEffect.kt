@@ -1,0 +1,82 @@
+package com.moneytrack.app
+
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.ColorFilter
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.PixelFormat
+import android.graphics.RectF
+import android.graphics.Shader
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
+import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import eightbitlab.com.blurview.BlurView
+
+object GlassEffect {
+
+    // Styles every blurred card, including ones added later
+    fun watch(root: View) {
+        root.viewTreeObserver.addOnGlobalLayoutListener { style(root) }
+    }
+
+    private fun style(view: View) {
+        if (view !is ViewGroup) return
+        val blur = view.getChildAt(0)
+        if (view is FrameLayout && blur is BlurView && view.childCount > 1) {
+            if (view.foreground !is GlassEdge) apply(view, blur, view.getChildAt(1))
+            return
+        }
+        for (i in 0 until view.childCount) style(view.getChildAt(i))
+    }
+
+    private fun apply(wrapper: FrameLayout, blur: BlurView, card: View) {
+        val d = wrapper.resources.displayMetrics.density
+        val corner = (card.background as? GradientDrawable)
+            ?.cornerRadius?.takeIf { it > 0f } ?: (18f * d)
+
+        fun shape(color: Int) = GradientDrawable().apply {
+            cornerRadius = corner
+            setColor(color)
+        }
+
+        card.background = shape(Color.argb(30, 210, 220, 240))
+        card.elevation = 0f
+        wrapper.background = shape(Color.TRANSPARENT)
+        wrapper.elevation = 0f
+        wrapper.clipToOutline = true
+        blur.setBlurRadius(20f)
+        blur.setOverlayColor(Color.argb(60, 20, 22, 30))
+        wrapper.foreground = GlassEdge(corner, 1.2f * d)
+    }
+
+    private class GlassEdge(
+        private val corner: Float,
+        width: Float
+    ) : Drawable() {
+        private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = width
+        }
+
+        override fun draw(canvas: Canvas) {
+            val box = RectF(bounds)
+            paint.shader = LinearGradient(
+                box.left, box.top, box.right, box.bottom,
+                intArrayOf(0xCCFFFFFF.toInt(), 0x22FFFFFF, 0x22FFFFFF, 0x99FFFFFF.toInt()),
+                floatArrayOf(0f, 0.3f, 0.7f, 1f),
+                Shader.TileMode.CLAMP
+            )
+            box.inset(paint.strokeWidth / 2, paint.strokeWidth / 2)
+            canvas.drawRoundRect(box, corner, corner, paint)
+        }
+
+        override fun setAlpha(alpha: Int) {}
+        override fun setColorFilter(filter: ColorFilter?) {}
+
+        @Deprecated("Deprecated in Java")
+        override fun getOpacity() = PixelFormat.TRANSLUCENT
+    }
+}
