@@ -3612,8 +3612,6 @@ private fun createSmallCard(): LinearLayout = LinearLayout(this).apply {
         }
         startActivityForResult(intent, REQUEST_EXPORT_BACKUP)
     }
-
-    private fun applyMonthGlass(
     
     private fun importBackup() {
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
