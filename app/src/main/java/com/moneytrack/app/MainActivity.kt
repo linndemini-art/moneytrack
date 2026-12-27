@@ -888,7 +888,7 @@ overviewRow.addView(
         )
 
         content.addView(incomeCard)
-        GlassEffect.edge(incomeCard, true)
+        GlassEffect.blurBehind(incomeCard, wallpaperBlurTarget)
 
         val addCard = createMainCard()
         addCard.setBackgroundColor(Color.TRANSPARENT)
@@ -1084,7 +1084,7 @@ listView.setBackgroundColor(Color.TRANSPARENT)
 )
 
         content.addView(addCard)
-        GlassEffect.edge(manageCategoriesButton, true)
+        GlassEffect.blurBehind(manageCategoriesButton, wallpaperBlurTarget)
 
         
         val historyButtonRow = LinearLayout(this).apply {
