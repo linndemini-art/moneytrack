@@ -22,6 +22,23 @@ object GlassEffect {
         root.viewTreeObserver.addOnGlobalLayoutListener { style(root) }
     }
 
+    // Puts a blur layer behind a card that is already on screen
+fun blurBehind(card: View, target: eightbitlab.com.blurview.BlurTarget) {
+    val parent = card.parent as ViewGroup
+    val index = parent.indexOfChild(card)
+    val params = card.layoutParams
+    parent.removeView(card)
+
+    val wrapper = FrameLayout(card.context)
+    val blur = BlurView(card.context)
+    blur.setupWith(target, 4f, false)
+    card.stateListAnimator = null
+
+    wrapper.addView(blur, FrameLayout.LayoutParams(-1, -1))
+    wrapper.addView(card, FrameLayout.LayoutParams(-1, -2))
+    parent.addView(wrapper, index, params)
+}
+
     fun edge(view: View, fill: Boolean) {
     val d = view.resources.displayMetrics.density
     val corner = (view.background as? GradientDrawable)
