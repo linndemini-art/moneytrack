@@ -58,6 +58,7 @@ class AppearanceActivity : Activity() {
         super.onCreate(
             savedInstanceState
         )
+        GlassEffect.watch(window.decorView)
 
         buildScreen()
     }
