@@ -2230,7 +2230,7 @@ private fun useChosenDate(): java.util.Date {
             return false
         }
 
-        val now = useChosenDate().
+        val now = useChosenDate()
         val dateFormat = SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH)
         val timeFormat = SimpleDateFormat("HH:mm", Locale.ENGLISH)
 
