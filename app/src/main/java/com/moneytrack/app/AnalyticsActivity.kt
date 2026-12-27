@@ -371,6 +371,11 @@ content.addView(
             ratioCardWrapper,
             cardParams()
         )
+
+        content.addView(
+    budgetCard(this, prefs, selectedYear, selectedMonth),
+    cardParams()
+)
         
 
         val trendTitle = sectionTitle(
