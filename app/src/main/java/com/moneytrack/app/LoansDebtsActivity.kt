@@ -53,6 +53,7 @@ class LoansDebtsActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        GlassEffect.watch(window.decorView)
 
         window.statusBarColor = backgroundColor
         window.navigationBarColor = backgroundColor
