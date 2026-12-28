@@ -85,7 +85,7 @@ fun blurBehind(card: View, target: eightbitlab.com.blurview.BlurTarget) {
 
     private class GlassEdge(
         private val corner: Float,
-        width: Float
+        private val width: Float
     ) : Drawable() {
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
@@ -93,15 +93,22 @@ fun blurBehind(card: View, target: eightbitlab.com.blurview.BlurTarget) {
         }
 
         override fun draw(canvas: Canvas) {
-            val box = RectF(bounds)
-            paint.shader = LinearGradient(
-                box.left, box.top, box.right, box.bottom,
-                intArrayOf(0xCCFFFFFF.toInt(), 0x22FFFFFF, 0x22FFFFFF, 0x99FFFFFF.toInt()),
-                floatArrayOf(0f, 0.3f, 0.7f, 1f),
-                Shader.TileMode.CLAMP
-            )
-            box.inset(paint.strokeWidth / 2, paint.strokeWidth / 2)
-            canvas.drawRoundRect(box, corner, corner, paint)
+    val outer = RectF(bounds)
+    paint.shader = LinearGradient(
+        outer.left, outer.top, outer.right, outer.bottom,
+        intArrayOf(0xCCFFFFFF.toInt(), 0x22FFFFFF, 0x22FFFFFF, 0x99FFFFFF.toInt()),
+        floatArrayOf(0f, 0.3f, 0.7f, 1f),
+        Shader.TileMode.CLAMP
+    )
+    // wide faint layers first, then the sharp edge
+    for ((scale, strength) in listOf(8f to 25, 4f to 50, 1.3f to 255)) {
+        paint.strokeWidth = width * scale
+        paint.alpha = strength
+        val box = RectF(bounds)
+        val half = paint.strokeWidth / 2
+        box.inset(half, half)
+        canvas.drawRoundRect(box, corner - half, corner - half, paint)
+    }
         }
 
         override fun setAlpha(alpha: Int) {}
