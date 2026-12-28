@@ -207,6 +207,21 @@ class MainActivity : Activity() {
             }
         }
 
+        private var fill = 0f
+
+override fun onAttachedToWindow() {
+    super.onAttachedToWindow()
+    android.animation.ValueAnimator.ofFloat(0f, 1f).apply {
+        duration = 900
+        interpolator = android.view.animation.DecelerateInterpolator()
+        addUpdateListener {
+            fill = it.animatedValue as Float
+            invalidate()
+        }
+        start()
+    }
+}
+
         override fun onDraw(canvas: Canvas) {
             super.onDraw(canvas)
 
@@ -222,7 +237,7 @@ val padding = strokeWidth / 2f
 
             paint.color = Color.rgb(214, 214, 214)
             paint.strokeCap = Paint.Cap.ROUND
-            val sweepAngle = 360f * progressPercent.coerceIn(0f, 1f)
+            val sweepAngle = 360f * progressPercent.coerceIn(0f, 1f) * fill
             canvas.drawArc(rect, -90f, sweepAngle, false, paint)
         }
     }
