@@ -405,6 +405,7 @@ content.addView(
     budgetCard(this, prefs, selectedYear, selectedMonth),
     cardParams()
 )
+        GlassEffect.blurBehind(content.getChildAt(content.childCount - 1), wallpaperBlurTarget)
         
 
         val trendTitle = sectionTitle(
