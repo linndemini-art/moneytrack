@@ -170,7 +170,6 @@ fun budgetCard(activity: Activity, prefs: SharedPreferences, year: Int, month: I
     }
 
     draw()
-    GlassEffect.edge(card, true)
     return card
 }
 
