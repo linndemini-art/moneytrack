@@ -505,7 +505,7 @@ content.addView(
         gravity = Gravity.CENTER_HORIZONTAL
     }
 )
-CardShine.start(bankCard)
+CardOutline.start(bankCard, appearanceTheme.endColor)
         
         val monthCard = object : LinearLayout(this) {
             private var swipeStartX = 0f
