@@ -78,7 +78,7 @@ fun blurBehind(card: View, target: eightbitlab.com.blurview.BlurTarget) {
         wrapper.background = shape(Color.TRANSPARENT)
         wrapper.elevation = 0f
         wrapper.clipToOutline = true
-        blur.setBlurRadius(9f)
+        blur.setBlurRadius(12f)
         blur.setOverlayColor(Color.TRANSPARENT)
         wrapper.foreground = GlassEdge(corner, 1.2f * d)
     }
