@@ -31,7 +31,7 @@ fun blurBehind(card: View, target: eightbitlab.com.blurview.BlurTarget) {
 
     val wrapper = FrameLayout(card.context)
     val blur = BlurView(card.context)
-    blur.setupWith(target, 6f, false)
+    blur.setupWith(target, 4f, false)
     card.stateListAnimator = null
 
     wrapper.addView(blur, FrameLayout.LayoutParams(-1, -1))
@@ -78,7 +78,7 @@ fun blurBehind(card: View, target: eightbitlab.com.blurview.BlurTarget) {
         wrapper.background = shape(Color.TRANSPARENT)
         wrapper.elevation = 0f
         wrapper.clipToOutline = true
-        blur.setBlurRadius(12f)
+        blur.setBlurRadius(18f)
         blur.setOverlayColor(Color.TRANSPARENT)
         wrapper.foreground = GlassEdge(corner, 1.2f * d)
     }
