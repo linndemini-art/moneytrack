@@ -101,14 +101,17 @@ fun blurBehind(card: View, target: eightbitlab.com.blurview.BlurTarget) {
         Shader.TileMode.CLAMP
     )
     // wide faint layers first, then the sharp edge
+    val gradient = paint.shader
     for (step in 12 downTo 1) {
     paint.strokeWidth = width * step * 0.5f
-    paint.alpha = if (step == 1) 150 else 6
+    paint.shader = if (step == 1) gradient else null
+    paint.color = Color.WHITE
+    paint.alpha = if (step == 1) 150 else 4
     val box = RectF(bounds)
     val half = paint.strokeWidth / 2
     box.inset(half, half)
     canvas.drawRoundRect(box, corner - half, corner - half, paint)
-    }
+}
         }
 
         override fun setAlpha(alpha: Int) {}
