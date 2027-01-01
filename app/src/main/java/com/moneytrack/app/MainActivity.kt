@@ -1288,6 +1288,7 @@ FrameLayout.LayoutParams.MATCH_PARENT
         createTransactionButton(root)
 
         setContentView(root)
+        BottomBar.attach(this)
 
         loadData()
         updateMonthDisplay()
@@ -2035,6 +2036,7 @@ historyScreenRoot.addView(
 )
 
 setContentView(historyScreenRoot)
+BottomBar.attach(this)
     }
 
     override fun onBackPressed() {
