@@ -38,18 +38,42 @@ object BottomBar {
 
         val row = LinearLayout(activity)
         for ((name, screen) in items) {
-            val item = TextView(activity).apply {
-                text = name
-                textSize = 14f
-                gravity = Gravity.CENTER
-                setTextColor(if (activity.javaClass == screen) accent else Color.WHITE)
-setOnClickListener {
-    if (activity.javaClass != screen) {
-        activity.startActivity(Intent(activity, screen))
+            
+            val selected = activity.javaClass == screen
+
+val item = TextView(activity).apply {
+    text = name
+    textSize = 14f
+    gravity = Gravity.CENTER
+    setTextColor(Color.WHITE)
+
+    background = if (selected) {
+        GradientDrawable(
+            GradientDrawable.Orientation.LEFT_RIGHT,
+            intArrayOf(
+                AppearanceManager.getTheme(activity).startColor,
+                AppearanceManager.getTheme(activity).endColor
+            )
+        ).apply {
+            cornerRadius = 24f * d
+        }
+    } else {
+        null
+    }
+
+    setOnClickListener {
+        if (!selected) {
+            activity.startActivity(Intent(activity, screen))
+        }
     }
 }
-            }
-            row.addView(item, LinearLayout.LayoutParams(itemWidth, dp(56)))
+
+row.addView(
+    item,
+    LinearLayout.LayoutParams(itemWidth, dp(48)).apply {
+        setMargins(0, dp(4), 0, dp(4))
+    }
+)
         }
 
         val bar = HorizontalScrollView(activity).apply {
