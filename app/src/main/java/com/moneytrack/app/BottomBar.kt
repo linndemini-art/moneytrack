@@ -127,6 +127,18 @@ val bar = BlurView(activity).apply {
             FrameLayout.LayoutParams.MATCH_PARENT, dp(56), Gravity.BOTTOM
         ).apply { setMargins(dp(14), 0, dp(14), dp(10)) }
         decor.addView(bar, params)
+        fun addSpace(view: View) {
+    if (view is android.widget.ScrollView) {
+        view.clipToPadding = false
+        view.setPadding(
+            view.paddingLeft, view.paddingTop,
+            view.paddingRight, dp(90)
+        )
+    } else if (view is ViewGroup) {
+        for (i in 0 until view.childCount) addSpace(view.getChildAt(i))
+    }
+}
+addSpace(activity.findViewById(android.R.id.content))
 
         // Keep clear of the phone's navigation area and don't cover the screen
         bar.post {
