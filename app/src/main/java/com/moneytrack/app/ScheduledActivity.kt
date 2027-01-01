@@ -239,6 +239,7 @@ val tabs = LinearLayout(this).apply {
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
         ))
                 setContentView(screenRoot)
+                 BottomBar.attach(this)
     }
 
     private fun createTab(label: String): TextView = TextView(this).apply {
