@@ -440,13 +440,6 @@ setContentView(screenRoot)
             )
 
             refreshSelection()
-
-            themeCard.postDelayed(
-                {
-                    finish()
-                },
-                120
-            )
         }
 
         themeCard.tag =
