@@ -11,6 +11,8 @@ import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
+import eightbitlab.com.blurview.BlurTarget
+import eightbitlab.com.blurview.BlurView
 
 object BottomBar {
 
@@ -22,6 +24,24 @@ object BottomBar {
 
         val d = activity.resources.displayMetrics.density
         fun dp(value: Int) = (value * d).toInt()
+        val content = activity.findViewById<FrameLayout>(android.R.id.content)
+
+val target = content.getChildAt(0) as? BlurTarget ?: run {
+    val screen = content.getChildAt(0)
+    val screenParams = screen.layoutParams
+    content.removeView(screen)
+
+    BlurTarget(activity).apply {
+        addView(
+            screen,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        )
+        content.addView(this, screenParams)
+    }
+}
 
         val items = listOf<Pair<String, Class<*>>>(
     "Home" to MainActivity::class.java,
@@ -76,17 +96,33 @@ row.addView(
 )
         }
 
-        val bar = HorizontalScrollView(activity).apply {
-            tag = TAG
-            isHorizontalScrollBarEnabled = false
-            clipToOutline = true
-            background = GradientDrawable().apply {
-                cornerRadius = 28f * d
-                setColor(Color.argb(235, 24, 28, 40))
-            }
-            addView(row)
-        }
+        val scroll = HorizontalScrollView(activity).apply {
+    isHorizontalScrollBarEnabled = false
+    background = null
+    addView(row)
+}
 
+val bar = BlurView(activity).apply {
+    tag = TAG
+
+    setupWith(target, 4f, false)
+        .setBlurRadius(18f)
+        .setOverlayColor(Color.argb(145, 24, 28, 40))
+
+    background = GradientDrawable().apply {
+        cornerRadius = 28f * d
+    }
+
+    clipToOutline = true
+
+    addView(
+        scroll,
+        FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT
+        )
+    )
+}
         val params = FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, dp(56), Gravity.BOTTOM
         ).apply { setMargins(dp(14), 0, dp(14), dp(10)) }
