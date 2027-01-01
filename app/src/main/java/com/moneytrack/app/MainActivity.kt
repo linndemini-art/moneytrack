@@ -1721,13 +1721,14 @@ private fun showTransactionMenu(root: FrameLayout) {
                     null
                 )
 
-                background = GradientDrawable().apply {
-                    setColor(menuCardColor)
-                    setStroke(
-                        dp(1),
-                        menuCardBorderColor
-                    )
-                    cornerRadius = dp(14).toFloat()
+                background = GradientDrawable(
+    GradientDrawable.Orientation.TL_BR,
+    intArrayOf(
+        appearanceTheme.startColor,
+        appearanceTheme.endColor
+    )
+).apply {
+    cornerRadius = dp(14).toFloat()
                 }
 
                 setOnClickListener {
