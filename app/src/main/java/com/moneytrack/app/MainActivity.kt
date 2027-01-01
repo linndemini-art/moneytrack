@@ -159,7 +159,10 @@ class MainActivity : Activity() {
         GlassEffect.watch(window.decorView)
 
         window.statusBarColor = backgroundColor
-        window.navigationBarColor = backgroundColor
+        window.navigationBarColor = Color.TRANSPARENT
+if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+    window.isNavigationBarContrastEnforced = false
+}
 
         val calendar = Calendar.getInstance()
 
