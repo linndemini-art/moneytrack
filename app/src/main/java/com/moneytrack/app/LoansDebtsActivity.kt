@@ -222,6 +222,7 @@ addButton.background = createLiquidGlassBackground(
                 topMargin = dp(16)
             }
         )
+        addButton.visibility = View.GONE
 
         scrollView.addView(content)
 
@@ -240,6 +241,7 @@ addButton.background = createLiquidGlassBackground(
         FrameLayout.LayoutParams.MATCH_PARENT
     )
 )
+        createDebtButton(root)
 
         setContentView(root)
          BottomBar.attach(this)
@@ -248,7 +250,43 @@ addButton.background = createLiquidGlassBackground(
         updateAddButton(addButton)
         updateList()
     }
+private fun createDebtButton(root: FrameLayout) {
+    val density = resources.displayMetrics.density
+    val theme = AppearanceManager.getTheme(this)
 
+    val button = TextView(this).apply {
+        text = "+"
+        textSize = 32f
+        gravity = Gravity.CENTER
+        setTextColor(Color.WHITE)
+        typeface = Typeface.DEFAULT_BOLD
+
+        background = GradientDrawable(
+            GradientDrawable.Orientation.LEFT_RIGHT,
+            intArrayOf(theme.startColor, theme.endColor)
+        ).apply {
+            cornerRadius = 18f * density
+        }
+
+        elevation = 8f * density
+
+        setOnClickListener {
+            showAddDialog()
+        }
+    }
+
+    val size = (67 * density).toInt()
+
+    val params = FrameLayout.LayoutParams(
+        size,
+        size,
+        Gravity.BOTTOM or Gravity.END
+    ).apply {
+        setMargins(0, 0, dp(20), dp(74))
+    }
+
+    root.addView(button, params)
+}
     private fun createTab(text: String): TextView {
 
         val tab = TextView(this)
