@@ -998,6 +998,7 @@ refreshYearlyRecords?.invoke(breakdownYear)
         )
 
         setContentView(root)
+        BottomBar.attach(this)
     }
 
     private fun selectedMonthName(): String {
