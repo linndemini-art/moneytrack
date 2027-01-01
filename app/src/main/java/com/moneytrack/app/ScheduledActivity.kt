@@ -238,10 +238,54 @@ val tabs = LinearLayout(this).apply {
         root.addView(actionButton, LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
         ))
+        actionButton.visibility = View.GONE
+            createScheduledButton(screenRoot)
                 setContentView(screenRoot)
                  BottomBar.attach(this)
     }
+        
+        
+private fun createScheduledButton(root: FrameLayout) {
+    val density = resources.displayMetrics.density
+    val theme = AppearanceManager.getTheme(this)
 
+    val button = TextView(this).apply {
+        text = "+"
+        textSize = 32f
+        gravity = Gravity.CENTER
+        setTextColor(Color.WHITE)
+        typeface = Typeface.DEFAULT_BOLD
+
+        background = GradientDrawable(
+            GradientDrawable.Orientation.LEFT_RIGHT,
+            intArrayOf(theme.startColor, theme.endColor)
+        ).apply {
+            cornerRadius = 18f * density
+        }
+
+        elevation = 8f * density
+
+        setOnClickListener {
+            if (showingSavings) {
+                showAddSavingsGoalDialog()
+            } else {
+                showAddDialog()
+            }
+        }
+    }
+
+    val size = (67 * density).toInt()
+
+    val params = FrameLayout.LayoutParams(
+        size,
+        size,
+        Gravity.BOTTOM or Gravity.END
+    ).apply {
+        setMargins(0, 0, dpToPx(20), dpToPx(74))
+    }
+
+    root.addView(button, params)
+}
     private fun createTab(label: String): TextView = TextView(this).apply {
         text = label
         textSize = 12f
