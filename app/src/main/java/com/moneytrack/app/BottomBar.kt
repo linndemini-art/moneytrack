@@ -62,7 +62,6 @@ setOnClickListener {
             }
             addView(row)
         }
-        GlassEffect.edge(bar, false)
 
         val params = FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, dp(56), Gravity.BOTTOM
