@@ -1338,7 +1338,7 @@ FrameLayout.LayoutParams.MATCH_PARENT
         size,
         Gravity.BOTTOM or Gravity.END
     ).apply {
-        setMargins(0, 0, (20 * density).toInt(), (44 * density).toInt())
+        setMargins(0, 0, (20 * density).toInt(), (74 * density).toInt())
     }
 
     root.addView(button, params)
