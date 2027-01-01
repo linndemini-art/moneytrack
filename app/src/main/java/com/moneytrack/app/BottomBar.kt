@@ -98,6 +98,8 @@ row.addView(
 
         val scroll = HorizontalScrollView(activity).apply {
     isHorizontalScrollBarEnabled = false
+            isHorizontalFadingEdgeEnabled = true
+setFadingEdgeLength(dp(48))
     background = null
     addView(row)
 }
