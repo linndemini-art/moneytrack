@@ -75,7 +75,7 @@ val item = TextView(activity).apply {
                 AppearanceManager.getTheme(activity).endColor
             )
         ).apply {
-            cornerRadius = 24f * d
+            cornerRadius = 16f * d
         }
     } else {
         null
