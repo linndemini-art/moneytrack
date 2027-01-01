@@ -729,6 +729,7 @@ screenRoot.addView(
         )
 
         setContentView(screenRoot)
+         BottomBar.attach(this)
         val updateCalculation = {
             updateResults()
         }
