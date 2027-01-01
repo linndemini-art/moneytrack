@@ -242,6 +242,7 @@ addButton.background = createLiquidGlassBackground(
 )
 
         setContentView(root)
+         BottomBar.attach(this)
 
         updateTabs()
         updateAddButton(addButton)
