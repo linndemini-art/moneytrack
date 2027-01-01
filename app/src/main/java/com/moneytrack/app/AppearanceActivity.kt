@@ -312,6 +312,7 @@ screenRoot.addView(
 )
 
 setContentView(screenRoot)
+ BottomBar.attach(this)
 
 
     }
