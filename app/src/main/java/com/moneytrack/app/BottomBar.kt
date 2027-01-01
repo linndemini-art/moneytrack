@@ -53,7 +53,7 @@ val target = content.getChildAt(0) as? BlurTarget ?: run {
 )
 
         // Four items fit; slide the bar to reach the rest
-        val itemWidth = (activity.resources.displayMetrics.widthPixels - dp(28)) / 4
+        val itemWidth = ((activity.resources.displayMetrics.widthPixels - dp(28)) / 4.5f).toInt()
         val accent = AppearanceManager.getAccentColor(activity)
 
         val row = LinearLayout(activity)
@@ -90,8 +90,8 @@ val item = TextView(activity).apply {
 
 row.addView(
     item,
-    LinearLayout.LayoutParams(itemWidth - dp(16), dp(32)).apply {
-        setMargins(dp(8), dp(12), dp(8), 0)
+    LinearLayout.LayoutParams(itemWidth - dp(8), dp(32)).apply {
+    setMargins(dp(4), dp(12), dp(4), 0)
     }
 )
         }
@@ -101,6 +101,10 @@ row.addView(
     background = null
     addView(row)
 }
+        scroll.post {
+    val current = items.indexOfFirst { it.second == activity.javaClass }
+    scroll.scrollTo((current - 2).coerceAtLeast(0) * itemWidth, 0)
+        }
 
 val bar = BlurView(activity).apply {
     tag = TAG
