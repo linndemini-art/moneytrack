@@ -18,6 +18,7 @@ object BottomBar {
 
     fun attach(activity: Activity) {
         val decor = activity.window.decorView as ViewGroup
+        decor.setBackgroundColor(Color.BLACK)
         decor.findViewWithTag<View>(TAG)?.let { decor.removeView(it) }
 
         val d = activity.resources.displayMetrics.density
