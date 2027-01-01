@@ -23,14 +23,14 @@ object BottomBar {
         val d = activity.resources.displayMetrics.density
         fun dp(value: Int) = (value * d).toInt()
 
-        val items = listOf<Pair<String, Class<*>?>>(
-            "Home" to null,
-            "Analytics" to AnalyticsActivity::class.java,
-            "Scheduled" to ScheduledActivity::class.java,
-            "Loans" to LoansDebtsActivity::class.java,
-            "Fuel" to CarFuelCalculatorActivity::class.java,
-            "Theme" to AppearanceActivity::class.java
-        )
+        val items = listOf<Pair<String, Class<*>>>(
+    "Home" to MainActivity::class.java,
+    "Analytics" to AnalyticsActivity::class.java,
+    "Scheduled" to ScheduledActivity::class.java,
+    "Loans" to LoansDebtsActivity::class.java,
+    "Fuel" to CarFuelCalculatorActivity::class.java,
+    "Theme" to AppearanceActivity::class.java
+)
 
         // Four items fit; slide the bar to reach the rest
         val itemWidth = (activity.resources.displayMetrics.widthPixels - dp(28)) / 4
@@ -42,12 +42,12 @@ object BottomBar {
                 text = name
                 textSize = 14f
                 gravity = Gravity.CENTER
-                setTextColor(if (screen == null) accent else Color.WHITE)
-                setOnClickListener {
-                    if (screen != null) {
-                        activity.startActivity(Intent(activity, screen))
-                    }
-                }
+                setTextColor(if (activity.javaClass == screen) accent else Color.WHITE)
+setOnClickListener {
+    if (activity.javaClass != screen) {
+        activity.startActivity(Intent(activity, screen))
+    }
+}
             }
             row.addView(item, LinearLayout.LayoutParams(itemWidth, dp(56)))
         }
