@@ -4,6 +4,7 @@ import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
 import android.view.View
+import android.view.ViewGroup
 
 object Frost {
 
@@ -26,6 +27,22 @@ object Frost {
             )
         ).apply { cornerRadius = corner }
 
+        val left = view.paddingLeft
+        val top = view.paddingTop
+        val right = view.paddingRight
+        val bottom = view.paddingBottom
         view.background = LayerDrawable(arrayOf(base, tint, sheen))
+        view.setPadding(left, top, right, bottom)
+    }
+
+    // Frosts every rounded theme gradient on the screen, once each
+    fun applyAll(view: View) {
+        val base = view.background as? GradientDrawable
+        val solid = base?.colors?.all { Color.alpha(it) == 255 } == true
+        if (solid && base != null && base.cornerRadius > 0f) apply(view)
+
+        if (view is ViewGroup) {
+            for (i in 0 until view.childCount) applyAll(view.getChildAt(i))
+        }
     }
 }
