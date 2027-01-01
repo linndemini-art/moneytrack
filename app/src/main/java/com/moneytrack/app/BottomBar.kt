@@ -64,7 +64,7 @@ object BottomBar {
         }
         GlassEffect.edge(bar, false)
 
-        out.LayoutParams(
+        val params = FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, dp(56), Gravity.BOTTOM
         ).apply { setMargins(dp(14), 0, dp(14), dp(10)) }
         decor.addView(bar, params)
