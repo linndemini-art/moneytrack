@@ -19,7 +19,10 @@ object GlassEffect {
 
     // Styles every blurred card, including ones added later
     fun watch(root: View) {
-        root.viewTreeObserver.addOnGlobalLayoutListener { style(root) }
+        root.viewTreeObserver.addOnGlobalLayoutListener {
+    style(root)
+    Frost.applyAll(root)
+        }
     }
 
     // Puts a blur layer behind a card that is already on screen
