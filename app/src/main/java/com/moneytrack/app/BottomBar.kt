@@ -64,7 +64,7 @@ object BottomBar {
         }
         GlassEffect.edge(bar, false)
 
-        val params = FrameLayout.LayoutParams(
+        out.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, dp(56), Gravity.BOTTOM
         ).apply { setMargins(dp(14), 0, dp(14), dp(10)) }
         decor.addView(bar, params)
@@ -77,7 +77,7 @@ object BottomBar {
 
             val content = activity.findViewById<View>(android.R.id.content)
             val behindSystem = (content.bottom - (decor.height - inset)).coerceAtLeast(0)
-            content.setPadding(0, 0, 0, dp(76) + behindSystem)
+            content.setPadding(0, 0, 0, dp(76))
         }
     }
 }
