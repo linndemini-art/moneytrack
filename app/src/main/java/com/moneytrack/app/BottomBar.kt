@@ -88,7 +88,7 @@ val item = TextView(activity).apply {
     }
 }
 
-row.row.addView(
+row.addView(
     item,
     LinearLayout.LayoutParams(itemWidth - dp(16), dp(32)).apply {
         setMargins(dp(8), dp(12), dp(8), 0)
