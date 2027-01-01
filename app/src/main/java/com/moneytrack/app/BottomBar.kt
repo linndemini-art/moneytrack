@@ -74,10 +74,6 @@ object BottomBar {
             val inset = decor.rootWindowInsets?.stableInsetBottom ?: 0
             params.bottomMargin = inset + dp(10)
             bar.layoutParams = params
-
-            val content = activity.findViewById<View>(android.R.id.content)
-            val behindSystem = (content.bottom - (decor.height - inset)).coerceAtLeast(0)
-            content.setPadding(0, 0, 0, dp(76))
         }
     }
 }
