@@ -370,11 +370,7 @@ val padding = strokeWidth / 2f
 
         bankCard.addView(cardTopRow)
 
-        val centerContainer = FrameLayout(this).apply {
-            setOnClickListener {
-                openMenu()
-            }
-        }
+        val centerContainer = FrameLayout(this)
 
         val calInstance = Calendar.getInstance()
         val currentYear = calInstance.get(Calendar.YEAR)
