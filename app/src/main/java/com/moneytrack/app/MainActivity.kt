@@ -506,6 +506,7 @@ content.addView(
     }
 )
 CardOutline.start(bankCard, appearanceTheme.endColor)
+Frost.apply(bankCard)
         
         val monthCard = object : LinearLayout(this) {
             private var swipeStartX = 0f
