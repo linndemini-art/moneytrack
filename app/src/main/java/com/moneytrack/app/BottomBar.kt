@@ -93,6 +93,9 @@ setCompoundDrawables(
     Intent(activity, screen)
         .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
 )
+            activity.overridePendingTransition(
+    android.R.anim.fade_in, android.R.anim.fade_out
+)
         }
     }
 }
