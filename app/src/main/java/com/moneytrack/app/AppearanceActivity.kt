@@ -440,6 +440,7 @@ setContentView(screenRoot)
             )
 
             refreshSelection()
+            BottomBar.attach(this)
         }
 
         themeCard.tag =
