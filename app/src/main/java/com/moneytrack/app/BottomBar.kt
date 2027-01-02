@@ -89,7 +89,10 @@ setCompoundDrawables(
 
     setOnClickListener {
         if (!selected) {
-            activity.startActivity(Intent(activity, screen))
+            activity.startActivity(
+    Intent(activity, screen)
+        .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+)
         }
     }
 }
