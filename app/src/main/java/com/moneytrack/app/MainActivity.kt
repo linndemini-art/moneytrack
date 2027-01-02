@@ -1341,7 +1341,6 @@ FrameLayout.LayoutParams.MATCH_PARENT
     }
 
     root.addView(button, params)
-    root.addView(button, params)
 
 button.post {
     val inset = window.decorView.rootWindowInsets
@@ -1349,7 +1348,6 @@ button.post {
     params.bottomMargin = (74 * density).toInt() + inset
     button.layoutParams = params
 }
-}   // this brace was already there
     }
 
     
