@@ -496,7 +496,10 @@ val padding = strokeWidth / 2f
 val screenHeight = resources.displayMetrics.heightPixels
 
 val cardWidth = (screenWidth * 0.97f).toInt()
-val cardHeight = (screenHeight * 0.22f).toInt()
+val cardHeight = maxOf(
+    (maxOf(screenWidth, screenHeight) * 0.22f).toInt(),
+    (170 * resources.displayMetrics.density).toInt()
+)
 
 content.addView(
     bankCard,
@@ -1338,6 +1341,15 @@ FrameLayout.LayoutParams.MATCH_PARENT
     }
 
     root.addView(button, params)
+    root.addView(button, params)
+
+button.post {
+    val inset = window.decorView.rootWindowInsets
+        ?.stableInsetBottom ?: 0
+    params.bottomMargin = (74 * density).toInt() + inset
+    button.layoutParams = params
+}
+}   // this brace was already there
     }
 
     
