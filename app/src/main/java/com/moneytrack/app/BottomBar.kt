@@ -63,7 +63,13 @@ val target = content.getChildAt(0) as? BlurTarget ?: run {
 
 val item = TextView(activity).apply {
     text = name
-    textSize = 14f
+    textSize = 12f
+setPadding(0, dp(5), 0, dp(3))
+setCompoundDrawables(
+    null,
+    NavIcon(name, dp(22)).apply { setBounds(0, 0, dp(22), dp(22)) },
+    null, null
+)
     gravity = Gravity.CENTER
     setTextColor(Color.WHITE)
 
@@ -90,8 +96,8 @@ val item = TextView(activity).apply {
 
 row.addView(
     item,
-    LinearLayout.LayoutParams(itemWidth - dp(8), dp(32)).apply {
-    setMargins(dp(4), dp(12), dp(4), 0)
+    LinearLayout.LayoutParams(itemWidth - dp(8), dp(48)).apply {
+    setMargins(dp(4), dp(4), dp(4), 0)
     }
 )
         }
