@@ -150,7 +150,7 @@ val bar = BlurView(activity).apply {
         view.clipToPadding = false
         view.setPadding(
             view.paddingLeft, view.paddingTop,
-            view.paddingRight, dp(90)
+            view.paddingRight, dp(180)
         )
     } else if (view is ViewGroup) {
         for (i in 0 until view.childCount) addSpace(view.getChildAt(i))
