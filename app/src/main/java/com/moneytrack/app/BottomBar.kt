@@ -81,7 +81,7 @@ setCompoundDrawables(
                 AppearanceManager.getTheme(activity).endColor
             )
         ).apply {
-            cornerRadius = 19f * d
+            cornerRadius = 23f * d
         }
     } else {
         null
